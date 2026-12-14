@@ -4,9 +4,10 @@ import InscriptionSteps from '../components/common/InscriptionSteps'
 
 type Subscription = { name: string; detail: string; sixMonths: string; oneYear: string }
 
-const categories: Array<{ title: string; items: Subscription[] }> = [
+const categories: Array<{ title: string; note?: string; items: Subscription[] }> = [
     {
         title: 'Combats',
+        note: '+ 52 € de cotisation club & licence fédérale',
         items: [
             { name: 'Muay Thaï adultes', detail: '3 cours / semaine', sixMonths: '270 €', oneYear: '470 €' },
             { name: 'Muay Thaï féminin', detail: '1 cours / semaine', sixMonths: '170 €', oneYear: '270 €' },
@@ -89,7 +90,7 @@ export default function Tarifs() {
                         <p className="text-sm text-[#F5F5F0]/45">Montants indiqués en euros</p>
                     </div>
 
-                    {categories.map(category => <SubscriptionTable key={category.title} title={category.title} items={category.items} />)}
+                    {categories.map(category => <SubscriptionTable key={category.title} title={category.title} note={category.note} items={category.items} />)}
                     <SubscriptionTable title="Packs" items={packs} />
 
                     <aside className="border border-[#eb0071]/40 bg-[#eb0071]/10 px-5 py-5 sm:flex sm:items-center sm:gap-6">
@@ -121,13 +122,25 @@ export default function Tarifs() {
     )
 }
 
-function SubscriptionTable({ title, items }: { title: string; items: Subscription[] }) {
+function SubscriptionTable({ title, note, items }: { title: string; note?: string; items: Subscription[] }) {
     return (
         <section className="border border-white/10 bg-[#0d0d0d]" aria-labelledby={`tarifs-${title.toLowerCase()}`}>
             <div className="grid grid-cols-[minmax(0,1fr)_5.8rem_5.8rem] bg-[#eb0071]/15 sm:grid-cols-[minmax(0,1fr)_8rem_8rem]">
                 <h2 id={`tarifs-${title.toLowerCase()}`} className="px-4 py-4 font-title text-3xl uppercase text-[#F5F5F0] sm:px-6">{title}</h2>
-                <span className="flex items-center justify-center bg-[#8d173e] px-2 text-center text-xs  uppercase tracking-[0.12em] text-white sm:text-sm">6 mois</span>
-                <span className="flex items-center justify-center bg-[#8d173e] px-2 text-center text-xs  uppercase tracking-[0.12em] text-white sm:text-sm">1 an</span>
+                {note ? (
+                    <div className="col-span-2 flex flex-col justify-center bg-[#8d173e] px-2 py-2.5 text-white">
+                        <div className="grid grid-cols-2 text-center text-xs uppercase tracking-[0.12em] sm:text-sm">
+                            <span>6 mois</span>
+                            <span>1 an</span>
+                        </div>
+                        <p className="mt-1.5 text-center text-[10px] leading-snug text-white/75 sm:text-xs">{note}</p>
+                    </div>
+                ) : (
+                    <>
+                        <span className="flex items-center justify-center bg-[#8d173e] px-2 text-center text-xs  uppercase tracking-[0.12em] text-white sm:text-sm">6 mois</span>
+                        <span className="flex items-center justify-center bg-[#8d173e] px-2 text-center text-xs  uppercase tracking-[0.12em] text-white sm:text-sm">1 an</span>
+                    </>
+                )}
             </div>
             <div className="divide-y divide-white/10">
                 {items.map(item => (
